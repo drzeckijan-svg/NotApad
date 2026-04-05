@@ -28,7 +28,7 @@ void MainWindow::on_actionSave_as_triggered()
 {
     QString filter = "All Types (*.*) ;; Text Files (*.txt)";
     QString file_name = QFileDialog::getSaveFileName(this,"Save as...",QDir::homePath(),filter);
-    QFile file(file_name);   //create file (myfile.txt) object using QFile   //we need to modify this!!!!
+    QFile file(file_name);   //create file object using QFile
     if (!file.open(QFile::WriteOnly | QFile::Text)) {   //check if file is (not) open (why not isopen?)
         // we will write using this void, therefore Qfile::writeonly
         // and it will be text file: QFile:Text

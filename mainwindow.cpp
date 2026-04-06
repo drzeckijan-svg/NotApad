@@ -10,6 +10,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+        this->setCentralWidget(ui->plainTextEdit_object);
 }   //end of constructor
 
 MainWindow::~MainWindow()

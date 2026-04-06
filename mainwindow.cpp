@@ -34,9 +34,10 @@ void MainWindow::on_actionSave_as_triggered()
         // we will write using this void, therefore Qfile::writeonly
         // and it will be text file: QFile:Text
         QMessageBox::warning(this,"ErroR","File not open");
+        return; //do not follow the rest of the code
     }
     QTextStream output(&file);  //create Qtextstream class output object with arg of reference to file
-    QString text = ui->plainTextEdit_object->toPlainText(); //create wstring class text object, that has in value text we can enter in the plainTextEdit element
+    QString text = ui->plainTextEdit_object->toPlainText(); //create qstring class text object, that has in value text we can enter in the plainTextEdit element
     output << text; // put text into output variable
     file.flush();   // flussh the stream
     file.close();    //  !!!
@@ -54,6 +55,7 @@ void MainWindow::on_actionOpen_triggered()
         // we will read using this void, therefore Qfile::readonly
         // and it will be text file: QFile:Text
         QMessageBox::warning(this,"ErroR","File not open");
+        return; // do not follow the rest of the code
     }
     QTextStream input(&file);  //create Qtextstream class intput object with arg of reference to file
     QString text = input.readAll(); //read all content from the file

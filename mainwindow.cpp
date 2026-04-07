@@ -4,6 +4,8 @@
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QString>
+#include <QPrinter>
+#include <QPrintDialog>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -71,5 +73,15 @@ void MainWindow::on_actionLine_wrap_toggled(bool arg1)
     } else {
         ui->plainTextEdit_object->setLineWrapMode(QPlainTextEdit::NoWrap);
     }
+}
+
+
+void MainWindow::on_actionPrint_triggered()
+{
+    QPrinter printer;   //create a printer object using QPrinter class
+    printer.setPrinterName("Default Printer");   //enter your printer name
+    QPrintDialog print_dialog (&printer,this);
+    if (print_dialog.exec() == QDialog::Rejected) return;   //if print dialog was rejected, just return and exit thic function, else:
+    ui->plainTextEdit_object->print(&printer);  //print on the printer
 }
 

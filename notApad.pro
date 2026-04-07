@@ -1,4 +1,4 @@
-QT += widgets
+QT += widgets core gui printsupport # by default was only widgets, added some more when added printing support
 
 CONFIG += c++17
 

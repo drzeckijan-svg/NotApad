@@ -27,6 +27,8 @@ private slots:
 
     void on_actionLine_wrap_toggled(bool arg1);
 
+    void on_actionPrint_triggered();
+
 private:
     Ui::MainWindow *ui;
 };
